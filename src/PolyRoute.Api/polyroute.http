@@ -1,0 +1,21 @@
+### Переменные (при необходимости скорректируйте порт)
+@host = http://localhost:5088
+
+### Health
+GET {{host}}/health
+Accept: application/json
+
+### Веб-чат: поставить сообщение в очередь (классификация + Битрикс — в фоне)
+POST {{host}}/api/chat/messages
+Content-Type: application/json
+
+{
+  "text": "Нужен срочно баннер 3×6 м для выставки, печать до пятницы",
+  "senderId": "demo-web-user",
+  "senderName": "Демо Клиент",
+  "correlationId": "demo-001"
+}
+
+### Статус сообщения (подставьте id из ответа POST)
+GET {{host}}/api/chat/messages/00000000-0000-0000-0000-000000000000
+Accept: application/json
